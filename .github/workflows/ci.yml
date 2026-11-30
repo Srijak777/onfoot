@@ -1,10 +1,20 @@
-name: My First Workflow
+name: ONFOOT CI
 
 on: push
 
 jobs:
-  hello:
+  check-onfoot:
     runs-on: ubuntu-latest
     steps:
-      - name: Say hello
-        run: echo "Hello from ONFOOT"
+      - name: Get ONFOOT code
+        uses: actions/checkout@v6
+
+      - name: Check ONFOOT page exist
+        run:
+          ls index.html
+          ls court-details.html
+          ls admin-dashboard.html
+          ls add-court.html
+          ls assets/css/base.css
+          echo "All ONFOOT pages found"
+          
