@@ -9,12 +9,8 @@ jobs:
       - name: Get ONFOOT code
         uses: actions/checkout@v6
 
-      - name: Check ONFOOT page exist
-        run:
-          ls index.html
-          ls court-details.html
-          ls admin-dashboard.html
-          ls add-court.html
-          ls assets/css/base.css
-          echo "All ONFOOT pages found"
-          
+      - name: Check ONFOOT pages exist
+        run: ls index.html court-details.html admin-dashboard.html add-court.html assets/css/base.css
+
+      - name: Done
+        run: echo "All ONFOOT pages found"
