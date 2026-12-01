@@ -1,7 +1,7 @@
 # Internet : Reasearch Findings
 
 Name: Srijak
-Date: 2nd December 2026
+Date: 1st December 2026
 
 ## 1. Browsers
 A browser is the app we use to open websites. When i open my ONFOOT page, the browser reads index.html, sees that it needs the CSS files, loads them, and then shows the page. When my CSS files were in the wrong place, my page showed up with no styling. I fixed it by changing the links in my HTML files to point to assets/css.
