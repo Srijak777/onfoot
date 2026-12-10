@@ -21,4 +21,4 @@ One court, one time slot, one booking.
 Proposal and design stage. Login, database and booking logic are not built yet.
 
 # Run the current pages
-Clone the repository and open start.html in a browser.
+Clone the repository, open the folder in VS Code, then right-click index.html and choose Open with Live Server.
