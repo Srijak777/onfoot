@@ -1,5 +1,21 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
+    <script>
+  async function checkLogin() {
+    const token = localStorage.getItem('token');
+
+    const res = await fetch('http://localhost:5000/api/owner-area', {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+
+    if (!res.ok) {
+      alert('Please log in as owner');
+      location.href = 'login.html';
+    }
+  }
+
+  checkLogin();
+</script>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

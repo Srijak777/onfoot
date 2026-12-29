@@ -80,6 +80,30 @@
 
         </div>
     </div>
+<script>
+  const get = (id) => document.getElementById(id).value;
 
+  document.querySelector('.court-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const res = await fetch('http://localhost:5000/api/courts', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + localStorage.getItem('token')
+      },
+      body: JSON.stringify({
+        name: get('name'),
+        location: get('location'),
+        price: get('price'),
+        opens: get('opens'),
+        closes: get('closes')
+      })
+    });
+
+    const data = await res.json();
+    alert(data.message);
+  });
+</script>
 </body>
 </html>
