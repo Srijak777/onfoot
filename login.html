@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONFOOT Login</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body style="max-width:350px; margin:40px auto; padding:20px">
+  <h2>ONFOOT</h2>
+  <p>Name (only for register)</p>
+  <input id="name">
+  <p>Email</p>
+  <input id="email" type="email">
+  <p>Password</p>
+  <input id="password" type="password">
+  <br><br>
+  <button onclick="send('login')">Log in</button>
+  <button onclick="send('register')">Register</button>
+  <p id="msg"></p>
+
+  <script>
+    async function send(action) {
+      const get = (id) => document.getElementById(id).value;
+      const msg = document.getElementById('msg');
+
+      if (action === 'register' && get('password').length < 8) {
+        msg.textContent = 'Password must be at least 8 characters';
+        return;
+      }
+
+      try {
+        const res = await fetch('http://localhost:5000/api/auth/' + action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: get('name'),
+            email: get('email'),
+            password: get('password')
+          })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          msg.textContent = data.message;
+        } else if (action === 'register') {
+          msg.textContent = 'Registered. Now log in.';
+        } else {
+          localStorage.setItem('token', data.token);
+          msg.textContent = 'Welcome ' + data.name;
+        }
+      } catch (err) {
+        msg.textContent = 'Cannot reach the server';
+      }
+    }
+  </script>
+</body>
+</html>
