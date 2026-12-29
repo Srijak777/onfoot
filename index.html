@@ -83,6 +83,30 @@
 
         </div>
     </div>
+<script>
+  async function showCourts() {
+    const res = await fetch('http://localhost:5000/api/courts');
+    const courts = await res.json();
+    const list = document.querySelector('.courts');
 
+    courts.forEach((court) => {
+      const card = document.createElement('div');
+      card.className = 'card court';
+
+      const info = document.createElement('div');
+      const name = document.createElement('h4');
+      const details = document.createElement('p');
+
+      name.textContent = court.name;
+      details.textContent = court.location + ' : ' + court.price;
+
+      info.append(name, details);
+      card.append(info);
+      list.append(card);
+    });
+  }
+
+  showCourts();
+</script>
 </body>
 </html>

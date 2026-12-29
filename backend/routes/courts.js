@@ -13,4 +13,9 @@ router.post('/', protect, allowRoles('owner', 'admin'), async (req, res) => {
   }
 });
 
+router.get('/', async (req, res) => {
+  const courts = await Court.find();
+  res.json(courts);
+});
+
 module.exports = router;
