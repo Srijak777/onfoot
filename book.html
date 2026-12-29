@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a court</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body style="max-width:350px; margin:40px auto; padding:20px">
+  <h2>Book a court</h2>
+  <p>Court</p>
+  <select id="court"></select>
+  <p>Date</p>
+  <input id="date" type="date">
+  <p>Time</p>
+  <select id="time">
+    <option>6:00 AM</option>
+    <option>7:00 AM</option>
+    <option>5:00 PM</option>
+    <option>6:00 PM</option>
+  </select>
+  <br><br>
+  <button onclick="book()">Book</button>
+  <p id="msg"></p>
+
+  <script>
+    const get = (id) => document.getElementById(id);
+
+    async function loadCourts() {
+      const res = await fetch('http://localhost:5000/api/courts');
+      const courts = await res.json();
+      courts.forEach((c) => get('court').add(new Option(c.name, c._id)));
+    }
+
+    async function book() {
+      const res = await fetch('http://localhost:5000/api/bookings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + localStorage.getItem('token')
+        },
+        body: JSON.stringify({
+          court: get('court').value,
+          date: get('date').value,
+          time: get('time').value
+        })
+      });
+      const data = await res.json();
+      get('msg').textContent = data.message;
+    }
+
+    loadCourts();
+  </script>
+</body>
+</html>

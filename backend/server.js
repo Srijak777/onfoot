@@ -12,6 +12,7 @@ app.use(express.json());
 app.get('/', (req, res) => res.send('ONFOOT API is running'));
 app.use('/api/auth', authRoutes);
 app.use('/api/courts', require('./routes/courts'));
+app.use('/api/bookings', require('./routes/bookings'));
 app.get('/api/me', protect, (req, res) => res.json({ loggedInAs: req.user }));
 app.get('/api/owner-area', protect, allowRoles('owner', 'admin'), (req, res) =>
   res.json({ message: 'Welcome to the owner area' })
