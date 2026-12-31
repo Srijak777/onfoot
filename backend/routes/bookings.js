@@ -4,6 +4,17 @@ const { protect } = require('../middleware/auth');
 
 const router = express.Router();
 
+// Booked times of one court on one date
+router.get('/booked', async (req, res) => {
+  try {
+    const { court, date } = req.query;
+    const bookings = await Booking.find({ court, date });
+    res.json(bookings.map((b) => b.time));
+  } catch (err) {
+    res.status(400).json({ message: 'Invalid court or date' });
+  }
+});
+
 router.post('/', protect, async (req, res) => {
   try {
     const { court, date, time } = req.body;

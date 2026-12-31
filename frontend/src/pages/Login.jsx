@@ -1,31 +1,37 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { API } from '../api';
 
 function Login() {
+  const navigate = useNavigate();
+  const [isRegister, setIsRegister] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('player');
   const [message, setMessage] = useState('');
-  const [loggedIn, setLoggedIn] = useState(!!localStorage.getItem('token'));
 
-  async function send(action) {
+  async function submit() {
     try {
-      const res = await fetch('http://localhost:5000/api/auth/' + action, {
+      const action = isRegister ? 'register' : 'login';
+      const res = await fetch(API + '/auth/' + action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password, role })
       });
       const data = await res.json();
 
-      if (!res.ok) {
-        setMessage(data.message);
-      } else if (action === 'register') {
-        setMessage('Registered. Now log in.');
-      } else {
-        localStorage.setItem('token', data.token);
-        setLoggedIn(true);
-        setMessage('Welcome ' + data.name);
+      if (!res.ok) return setMessage(data.message);
+
+      if (isRegister) {
+        setIsRegister(false);
+        return setMessage('Registered. Now log in.');
       }
+
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('role', data.role);
+      localStorage.setItem('name', data.name);
+      navigate(data.role === 'player' ? '/' : '/dashboard');
     } catch (err) {
       setMessage('Cannot reach the server');
     }
@@ -33,38 +39,54 @@ function Login() {
 
   function logout() {
     localStorage.removeItem('token');
-    setLoggedIn(false);
+    localStorage.removeItem('role');
+    localStorage.removeItem('name');
     setPassword('');
     setMessage('Logged out');
+    navigate('/login');
   }
 
-  if (loggedIn) {
+  if (localStorage.getItem('role')) {
     return (
-      <div style={{ maxWidth: 350, margin: '40px auto' }}>
-        <h2>ONFOOT</h2>
-        <p>{message || 'You are logged in'}</p>
-        <button onClick={logout}>Log out</button>
+      <div className="form">
+        <h2>Hi, {localStorage.getItem('name')}</h2>
+        <button className="btn-primary" onClick={logout}>Log out</button>
       </div>
     );
   }
 
   return (
-    <div style={{ maxWidth: 350, margin: '40px auto' }}>
-      <h2>ONFOOT</h2>
-      <p>Name (only for register)</p>
-      <input value={name} onChange={(e) => setName(e.target.value)} />
-      <p>Email</p>
-      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <p>Password</p>
-      <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
-      <p>Register as (only for register)</p>
-      <select value={role} onChange={(e) => setRole(e.target.value)}>
-        <option value="player">Player</option>
-        <option value="owner">Court owner</option>
-      </select>
-      <br /><br />
-      <button onClick={() => send('login')}>Log in</button>
-      <button onClick={() => send('register')}>Register</button>
+    <div className="form">
+      <h2>{isRegister ? 'Register' : 'Log in'}</h2>
+
+      {isRegister && (
+        <div className="field">
+          <label>Name</label>
+          <input value={name} onChange={(e) => setName(e.target.value)} />
+        </div>
+      )}
+      <div className="field">
+        <label>Email</label>
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+      </div>
+      <div className="field">
+        <label>Password</label>
+        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+      </div>
+      {isRegister && (
+        <div className="field">
+          <label>Register as</label>
+          <select value={role} onChange={(e) => setRole(e.target.value)}>
+            <option value="player">Player</option>
+            <option value="owner">Court owner</option>
+          </select>
+        </div>
+      )}
+
+      <button className="btn-primary" onClick={submit}>{isRegister ? 'Register' : 'Log in'}</button>
+      <button className="link" onClick={() => { setIsRegister(!isRegister); setMessage(''); }}>
+        {isRegister ? 'I already have an account' : 'Create a new account'}
+      </button>
       <p>{message}</p>
     </div>
   );
