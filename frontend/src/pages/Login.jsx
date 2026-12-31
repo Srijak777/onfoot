@@ -6,6 +6,7 @@ function Login() {
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('player');
   const [message, setMessage] = useState('');
+  const [loggedIn, setLoggedIn] = useState(!!localStorage.getItem('token'));
 
   async function send(action) {
     try {
@@ -22,11 +23,29 @@ function Login() {
         setMessage('Registered. Now log in.');
       } else {
         localStorage.setItem('token', data.token);
+        setLoggedIn(true);
         setMessage('Welcome ' + data.name);
       }
     } catch (err) {
       setMessage('Cannot reach the server');
     }
+  }
+
+  function logout() {
+    localStorage.removeItem('token');
+    setLoggedIn(false);
+    setPassword('');
+    setMessage('Logged out');
+  }
+
+  if (loggedIn) {
+    return (
+      <div style={{ maxWidth: 350, margin: '40px auto' }}>
+        <h2>ONFOOT</h2>
+        <p>{message || 'You are logged in'}</p>
+        <button onClick={logout}>Log out</button>
+      </div>
+    );
   }
 
   return (
