@@ -4,6 +4,7 @@ function Login() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState('player');
   const [message, setMessage] = useState('');
 
   async function send(action) {
@@ -11,7 +12,7 @@ function Login() {
       const res = await fetch('http://localhost:5000/api/auth/' + action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, password })
+        body: JSON.stringify({ name, email, password, role })
       });
       const data = await res.json();
 
@@ -37,6 +38,11 @@ function Login() {
       <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
       <p>Password</p>
       <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+      <p>Register as (only for register)</p>
+      <select value={role} onChange={(e) => setRole(e.target.value)}>
+        <option value="player">Player</option>
+        <option value="owner">Court owner</option>
+      </select>
       <br /><br />
       <button onClick={() => send('login')}>Log in</button>
       <button onClick={() => send('register')}>Register</button>
